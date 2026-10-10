@@ -1,0 +1,40 @@
+git init -b master
+git config --local user.name "Imię Nazwisko"
+git config --local user.email "twoj.email@pg.edu.pl"
+
+echo A > A.txt
+git add A.txt
+git commit -m "commit A"
+
+git branch feature-1
+
+echo B > B.txt
+git add B.txt
+git commit -m "commit B"
+
+git checkout feature-1
+echo C > C.txt
+git add C.txt
+git commit -m "commit C"
+
+git checkout master
+git merge --no-ff feature-1 -m "commit D"
+
+git branch feature-2
+
+echo E > E.txt
+git add E.txt
+git commit -m "commit E"
+
+git checkout feature-2
+echo F > F.txt
+git add F.txt
+git commit -m "commit F"
+echo G > G.txt
+git add G.txt
+git commit -m "commit G"
+
+git checkout master
+git merge --no-ff feature-2 -m "commit H"
+
+git log --graph --all --oneline
